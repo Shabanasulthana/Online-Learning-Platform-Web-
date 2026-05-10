@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>C Programming Quiz</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <style>
+    body {
+      background: linear-gradient(to right, #e0f7fa, #f1f8e9);
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .card {
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: scale(1.03);
+    }
+    .question-box {
+      display: none;
+      margin-top: 30px;
+    }
+    .quiz-question {
+      display: none;
+    }
+    .quiz-question.active {
+      display: block;
+    }
+    .submit-message {
+      display: none;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+<section class="container py-5">
+  <h1 class="mb-4 text-center">C Programming Quiz Challenges</h1>
+  <div class="row g-4">
+    <!-- Easy Quiz -->
+    <div class="col-md-4">
+      <div class="card border-success h-100 shadow">
+        <div class="card-body">
+          <h4 class="card-title text-success">🟢 Easy</h4>
+          <ul>
+            <li>Data Types</li>
+            <li>Loops</li>
+            <li>Basic Functions</li>
+          </ul>
+          <button class="btn btn-outline-success mt-3" onclick="startQuiz('easy')">Start Easy Quiz</button>
+        </div>
+      </div>
+    </div>
+    <!-- Moderate Quiz -->
+    <div class="col-md-4">
+      <div class="card border-warning h-100 shadow">
+        <div class="card-body">
+          <h4 class="card-title text-warning">🟡 Moderate</h4>
+          <ul>
+            <li>Pointers</li>
+            <li>Arrays</li>
+            <li>Functions with Pointers</li>
+          </ul>
+          <button class="btn btn-outline-warning mt-3" onclick="startQuiz('moderate')">Start Moderate Quiz</button>
+        </div>
+      </div>
+    </div>
+    <!-- Difficult Quiz -->
+    <div class="col-md-4">
+      <div class="card border-danger h-100 shadow">
+        <div class="card-body">
+          <h4 class="card-title text-danger">🔴 Difficult</h4>
+          <ul>
+            <li>Structures</li>
+            <li>File Handling</li>
+            <li>Recursion</li>
+          </ul>
+          <button class="btn btn-outline-danger mt-3" onclick="startQuiz('difficult')">Start Difficult Quiz</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz Section -->
+  <div id="quiz-section" class="question-box">
+    <h3 id="quiz-heading" class="mt-5"></h3>
+    <div id="quiz-questions"></div>
+    <div class="d-flex justify-content-between mt-4">
+      <button id="prevBtn" class="btn btn-secondary" onclick="prevQuestion()">Previous</button>
+      <button id="nextBtn" class="btn btn-primary" onclick="nextQuestion()">Next</button>
+      <button id="submitBtn" class="btn btn-success" onclick="submitQuiz()">Submit</button>
+    </div>
+    <div class="submit-message text-center text-success" id="result"></div>
+  </div>
+</section>
+
+<script>
+  const quizData = {
+    easy: [
+      { q: "Which data type is used to store a single character in C?", options: ["int", "char", "float", "string"], ans: 1 },
+      { q: "What is the correct syntax for a while loop in C?", options: ["while (condition)", "for (condition)", "repeat until", "loop while"], ans: 0 },
+      { q: "How do you print output in C?", options: ["cout", "Console.WriteLine", "print", "printf"], ans: 3 },
+      { q: "Which symbol is used to end a statement in C?", options: [".", "|", ";", ":"], ans: 2 },
+      { q: "What is the extension of a C file?", options: [".java", ".py", ".cpp", ".c"], ans: 3 },
+      { q: "Which header file includes the printf function?", options: ["conio.h", "math.h", "stdio.h", "stdlib.h"], ans: 2 },
+      { q: "What is the output of: int a=5; printf(\"%d\", a);?", options: ["5", "a", "error", "%d"], ans: 0 }
+    ],
+    moderate: [
+      { q: "What does a pointer store?", options: ["Value", "Address", "Structure", "None"], ans: 1 },
+      { q: "How do you declare an array of 10 integers?", options: ["int arr[10];", "array int arr[10];", "int[10] arr;", "arr[10] int;"], ans: 0 },
+      { q: "Can a function return a pointer?", options: ["Yes", "No", "Only void", "Only arrays"], ans: 0 },
+      { q: "How do you access the 3rd element in an array 'a'?", options: ["a[2]", "a(3)", "a{2}", "a[3]"], ans: 0 },
+      { q: "Which operator is used to get the address of a variable?", options: ["*", "&", "#", "%"], ans: 1 },
+      { q: "Which function is used to allocate memory dynamically?", options: ["malloc", "allocate", "assign", "memory"], ans: 0 },
+      { q: "What is the output of: int *p; int a = 10; p = &a; printf(\"%d\", *p);", options: ["a", "10", "&a", "*p"], ans: 1 }
+    ],
+    difficult: [
+      { q: "What is a structure in C?", options: ["A datatype", "A function", "A pointer", "None"], ans: 0 },
+      { q: "Which keyword is used to define a structure?", options: ["structure", "struct", "define", "record"], ans: 1 },
+      { q: "Can structures contain arrays?", options: ["Yes", "No"], ans: 0 },
+      { q: "What function is used for file writing?", options: ["fread", "fprintf", "fopen", "fclose"], ans: 1 },
+      { q: "What is recursion?", options: [], ans: null },
+      { q: "How to open a file in append mode?", options: ["\"a\"", "\"w\"", "\"r\"", "\"rw\""], ans: 0 },
+      { q: "Can you pass a structure to a function?", options: ["Yes", "No"], ans: 0 }
+    ]
+  };
+
+  let currentLevel = "";
+  let currentIndex = 0;
+
+  function startQuiz(level) {
+    currentLevel = level;
+    currentIndex = 0;
+    document.getElementById('quiz-heading').innerText = level.charAt(0).toUpperCase() + level.slice(1) + ' Level Questions';
+    document.getElementById('quiz-section').style.display = 'block';
+    document.getElementById('result').style.display = 'none';
+    document.getElementById('quiz-questions').innerHTML = '';
+    document.getElementById('prevBtn').style.display = 'inline-block';
+    document.getElementById('nextBtn').style.display = 'inline-block';
+    document.getElementById('submitBtn').style.display = 'inline-block';
+
+    quizData[level].forEach((item, idx) => {
+      const div = document.createElement('div');
+      div.className = 'quiz-question';
+      if (idx === 0) div.classList.add('active');
+      let html = `<h5>Q${idx + 1}: ${item.q}</h5>`;
+      if (item.options.length > 0) {
+        html += '<ul class="list-group">';
+        item.options.forEach((opt, i) => {
+          html += `<li class="list-group-item">
+                      <input type="radio" name="q${idx}" value="${i}" class="form-check-input me-2">${opt}
+                   </li>`;
+        });
+        html += '</ul>';
+      } else {
+        html += '<input type="text" class="form-control" placeholder="Type your answer here">';
+      }
+      div.innerHTML = html;
+      document.getElementById('quiz-questions').appendChild(div);
+    });
+  }
+
+  function showQuestion(index) {
+    const questions = document.querySelectorAll('.quiz-question');
+    questions.forEach(q => q.classList.remove('active'));
+    if (questions[index]) questions[index].classList.add('active');
+  }
+
+  function prevQuestion() {
+    if (currentIndex > 0) {
+      currentIndex--;
+      showQuestion(currentIndex);
+    }
+  }
+
+  function nextQuestion() {
+    const questions = quizData[currentLevel];
+    if (currentIndex < questions.length - 1) {
+      currentIndex++;
+      showQuestion(currentIndex);
+    }
+  }
+
+  function submitQuiz() {
+    const questions = document.querySelectorAll('.quiz-question');
+    let score = 0;
+    quizData[currentLevel].forEach((item, idx) => {
+      const selected = document.querySelector(`input[name='q${idx}']:checked`);
+      if (selected && parseInt(selected.value) === item.ans) {
+        score++;
+      }
+    });
+    document.getElementById('result').style.display = 'block';
+    document.getElementById('result').innerText = `🎉 You scored ${score}/${quizData[currentLevel].length}. Keep learning and practicing! 💡`;
+  }
+</script>
+</body>
+</html>

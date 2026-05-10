@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DBMS Quizzes</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+  <style>
+    body {
+      background: linear-gradient(to right, #e1f5fe, #ffffff);
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .card {
+      transition: transform 0.3s;
+    }
+    .card:hover {
+      transform: scale(1.03);
+    }
+    .quiz-container {
+      display: none;
+      margin-top: 20px;
+    }
+    .question {
+      display: none;
+    }
+    .question.active {
+      display: block;
+    }
+    .score-box {
+      margin-top: 20px;
+      padding: 20px;
+      background-color: #f1f8e9;
+      border-left: 5px solid #33691e;
+    }
+  </style>
+</head>
+<body>
+  <section class="container py-5">
+    <h1 class="text-center mb-5">DBMS Quiz Challenges</h1>
+    <div class="row g-4">
+      <!-- Easy -->
+      <div class="col-md-4">
+        <div class="card border-success h-100 shadow-sm">
+          <div class="card-body">
+            <h4 class="card-title text-success">🟢 Easy</h4>
+            <ul>
+              <li>Basics of DBMS</li>
+              <li>Types of Keys</li>
+              <li>ER Diagrams</li>
+            </ul>
+            <button class="btn btn-outline-success mt-3" onclick="startQuiz('easy')">Start Easy Quiz</button>
+          </div>
+        </div>
+      </div>
+      <!-- Moderate -->
+      <div class="col-md-4">
+        <div class="card border-warning h-100 shadow-sm">
+          <div class="card-body">
+            <h4 class="card-title text-warning">🟡 Moderate</h4>
+            <ul>
+              <li>Normalization</li>
+              <li>Joins</li>
+              <li>Relational Algebra</li>
+            </ul>
+            <button class="btn btn-outline-warning mt-3" onclick="startQuiz('moderate')">Start Moderate Quiz</button>
+          </div>
+        </div>
+      </div>
+      <!-- Difficult -->
+      <div class="col-md-4">
+        <div class="card border-danger h-100 shadow-sm">
+          <div class="card-body">
+            <h4 class="card-title text-danger">🔴 Difficult</h4>
+            <ul>
+              <li>Transactions & Concurrency</li>
+              <li>Indexing & File Organization</li>
+              <li>Query Optimization</li>
+            </ul>
+            <button class="btn btn-outline-danger mt-3" onclick="startQuiz('difficult')">Start Difficult Quiz</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz Container -->
+    <div id="quiz" class="quiz-container">
+      <h3 id="quiz-heading" class="text-center mt-5"></h3>
+      <div id="questions"></div>
+      <div class="text-center mt-3" id="nav-buttons" style="display:none;">
+        <button class="btn btn-secondary me-2" onclick="prevQuestion()">Previous</button>
+        <button class="btn btn-primary me-2" onclick="nextQuestion()">Next</button>
+        <button class="btn btn-success" onclick="submitQuiz()">Submit</button>
+      </div>
+      <div id="scoreBox" class="score-box mt-4" style="display: none;"></div>
+    </div>
+  </section>
+
+  <script>
+    const quizzes = {
+      easy: {
+        heading: "🟢 Easy - DBMS Basics",
+        questions: [
+          { q: "What does DBMS stand for?", options: ["Database Management System", "Data Backup System", "Database Machine Storage", "Direct Backup Mode Storage"], answer: 0 },
+          { q: "Which key uniquely identifies a record?", options: ["Primary Key", "Foreign Key", "Super Key", "Composite Key"], answer: 0 },
+          { q: "Which model uses entities and relationships?", options: ["ER Model", "Relational Model", "Hierarchical Model", "Network Model"], answer: 0 },
+          { q: "Which one is not a type of database?", options: ["Hierarchical", "Flat File", "Relational", "Cursor"], answer: 3 },
+          { q: "A _______ key is used to connect tables.", options: ["Primary", "Foreign", "Super", "Alternate"], answer: 1 },
+          { q: "Which command is used to retrieve data?", options: ["SELECT", "INSERT", "DELETE", "UPDATE"], answer: 0 },
+          { q: "DBMS reduces ________", options: ["Redundancy", "Security", "Flexibility", "Access"], answer: 0 }
+        ]
+      },
+      moderate: {
+        heading: "🟡 Moderate - Normalization & Joins",
+        questions: [
+          { q: "What is the goal of normalization?", options: ["Minimize redundancy", "Speed up queries", "Avoid indexes", "Create backups"], answer: 0 },
+          { q: "Which form eliminates partial dependency?", options: ["1NF", "2NF", "3NF", "BCNF"], answer: 1 },
+          { q: "Which SQL join returns common records?", options: ["INNER JOIN", "LEFT JOIN", "RIGHT JOIN", "FULL JOIN"], answer: 0 },
+          { q: "Which operation combines rows from two tables based on a condition?", options: ["JOIN", "PROJECT", "UNION", "SELECT"], answer: 0 },
+          { q: "What is a candidate key?", options: ["Unique key that can be primary", "A foreign key", "A duplicate column", "A null identifier"], answer: 0 },
+          { q: "Which algebra is procedural?", options: ["Relational Algebra", "Tuple Relational Calculus", "Domain Relational Calculus", "Boolean Algebra"], answer: 0 },
+          { q: "Give the output of: SELECT name FROM students WHERE marks > 90;", options: [], answer: -1 }
+        ]
+      },
+      difficult: {
+        heading: "🔴 Difficult - Transactions & Query Optimization",
+        questions: [
+          { q: "What is the property of transaction where it seems like only one transaction runs at a time?", options: ["Isolation", "Durability", "Atomicity", "Consistency"], answer: 0 },
+          { q: "Which method ensures serializability?", options: ["Two-phase locking", "Deadlock", "Paging", "Indexing"], answer: 0 },
+          { q: "What does ACID stand for?", options: ["Atomicity, Consistency, Isolation, Durability", "Action, Change, Insert, Delete", "Accuracy, Condition, Integrity, Data", "None of these"], answer: 0 },
+          { q: "Which is used to speed up search operations?", options: ["Index", "View", "Trigger", "Cursor"], answer: 0 },
+          { q: "What is a phantom read?", options: ["A row appears/disappears in repeatable reads", "A read that fails", "A lost transaction", "A missed write"], answer: 0 },
+          { q: "What ensures no loss of updates?", options: ["Concurrency control", "Normalization", "Denormalization", "Clustering"], answer: 0 },
+          { q: "Explain the difference between clustered and non-clustered index.", options: [], answer: -1 }
+        ]
+      }
+    };
+
+    let currentQuiz = [];
+    let currentIndex = 0;
+    let userAnswers = [];
+
+    function startQuiz(level) {
+      const quiz = quizzes[level];
+      currentQuiz = quiz.questions;
+      currentIndex = 0;
+      userAnswers = new Array(currentQuiz.length).fill(null);
+      document.getElementById("quiz-heading").innerText = quiz.heading;
+      document.getElementById("quiz").style.display = 'block';
+      renderQuestions();
+      document.getElementById("nav-buttons").style.display = 'block';
+      document.getElementById("scoreBox").style.display = 'none';
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questions");
+      container.innerHTML = "";
+      currentQuiz.forEach((q, i) => {
+        const div = document.createElement("div");
+        div.className = "question" + (i === currentIndex ? " active" : "");
+        div.innerHTML = `
+          <h5>Q${i + 1}. ${q.q}</h5>
+          ${q.options.length > 0 ? q.options.map((opt, idx) => `
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q${i}" value="${idx}" 
+              ${userAnswers[i] == idx ? 'checked' : ''} 
+              onchange="userAnswers[${i}] = ${idx}">
+              <label class="form-check-label">${opt}</label>
+            </div>`).join("") :
+            `<input type="text" class="form-control" onchange="userAnswers[${i}] = this.value" value="${userAnswers[i] || ''}" />`
+          }
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function nextQuestion() {
+      if (currentIndex < currentQuiz.length - 1) currentIndex++;
+      renderQuestions();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) currentIndex--;
+      renderQuestions();
+    }
+
+    function submitQuiz() {
+      let score = 0;
+      currentQuiz.forEach((q, i) => {
+        if (q.answer !== -1 && userAnswers[i] == q.answer) score++;
+      });
+      const scoreBox = document.getElementById("scoreBox");
+      scoreBox.style.display = "block";
+      scoreBox.innerHTML = `
+        <h4>Your Score: ${score} / ${currentQuiz.filter(q => q.answer !== -1).length}</h4>
+        <p>${score >= 5 ? "🚀 Excellent! You're mastering DBMS!" : "📘 Keep practicing. You’re on your way!"}</p>
+      `;
+    }
+  </script>
+</body>
+</html>

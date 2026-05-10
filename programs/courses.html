@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses</title>
+    <link rel="stylesheet" href="project.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1e1e2e;
+            color: black;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #282a36;
+            padding: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .courses-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            padding: 40px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .course-box {
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-size: 22px;
+        }
+
+        .course-box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            background-color: black;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        button:hover {
+            background-color: #444;
+        }
+
+        /* Unique colors for each course */
+        .c { background-color: #ffadad; }
+        .cpp { background-color: #ffd6a5; }
+        .javascript { background-color: #fdffb6; }
+        .html { background-color: #caffbf; }
+        .css { background-color: #9bf6ff; }
+        .data-structures { background-color: #a0c4ff; }
+        .python { background-color: #ffc6ff; }
+        .dbms { background-color: #ff9aa2; }
+    </style>
+</head>
+<body>
+    <!-- <div id="navbar-container"></div> -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">HRS Learning HUB</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" id="coursesDropdown" data-bs-toggle="dropdown">Courses</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#programming-courses">Programming Courses</a></li>
+                            <li><a class="dropdown-item" href="#cse-courses">CSE Courses</a></li>
+                        </ul>
+                    </li>                
+                    <li class="nav-item"><a class="nav-link" href="#exercises">Exercises</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+    
+                    <!-- Login Button -->
+                    <li class="nav-item">
+                        <button class="btn btn-primary mb1 bg-black" data-bs-toggle="modal" data-bs-target="#loginModal">
+                            Login
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <header>
+        <h1>Explore Our Courses</h1>
+    </header>
+    <div class="courses-container">
+        <div class="course-box c">
+            <h2>C</h2>
+            <p>A powerful programming language</p>
+            <a href="c-course.html"><button onclick="learnCourse('C')">Learn C</button></a>
+        </div>
+        <div class="course-box cpp">
+            <h2>C++</h2>
+            <p>An object-oriented programming language</p>
+            <a href="cpp-course.html"><button onclick="learnCourse('C++')">Learn C++</button></a>
+        </div>
+        <div class="course-box javascript">
+            <h2>JavaScript</h2>
+            <p>A scripting language for web development</p>
+            <a href="javascript-course.html"><button onclick="learnCourse('JavaScript')">Learn JavaScript</button></a>
+        </div>
+        <div class="course-box html">
+            <h2>HTML&CSS</h2>
+            <p>The structure & Styling of web pages</p>
+            <a href="html-course.html"><button onclick="learnCourse('HTML')">Learn HTML&CSS</button></a>
+        </div>
+        <div class="course-box css">
+            <h2>Java</h2>
+            <p>A High-level,Object-Oriented Programming Language</p>
+            <a href="java-course.html"><button onclick="learnCourse('CSS')">Learn Java</button></a>
+        </div>
+        <div class="course-box data-structures">
+            <h2>Data Structures</h2>
+            <p>Organizing and managing data efficiently</p>
+            <a href="ds-course.html"><button onclick="learnCourse('Data Structures')">Learn Data Structures</button></a>
+        </div>
+        <div class="course-box python">
+            <h2>Python</h2>
+            <p>A versatile programming language</p>
+            <a href="python-course.html"><button onclick="learnCourse('Python')">Learn Python</button></a>
+        </div>
+        <div class="course-box dbms">
+            <h2>DBMS</h2>
+            <p>Database management systems</p>
+            <a href="cpp-course.html"><button onclick="learnCourse('DBMS')">Learn DBMS</button></a>
+        </div>
+    </div>
+    <script>
+        function learnCourse(course) {
+            alert('Redirecting to ' + course + ' course');
+        }
+    </script>
+</body>
+</html>

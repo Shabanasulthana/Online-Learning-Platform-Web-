@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>C++ Quizzes</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #e0f7fa, #f1f8e9);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    h1 {
+      font-weight: bold;
+    }
+
+    .card {
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .quiz-container {
+      margin-top: 40px;
+      background-color: #ffffff;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      display: none;
+    }
+
+    .question-box {
+      display: none;
+    }
+
+    .question-box.active {
+      display: block;
+    }
+
+    .btn-nav, .result-box {
+      display: none;
+    }
+
+    .btn-nav button {
+      min-width: 120px;
+    }
+  </style>
+</head>
+<body>
+  <section class="container py-5">
+    <h1 class="mb-4 text-center">🚀 C++ Quiz Challenges</h1>
+
+    <div class="row g-4">
+      <!-- Easy -->
+      <div class="col-md-4">
+        <div class="card border-success h-100 shadow-sm">
+          <div class="card-body">
+            <h4 class="card-title text-success">🟢 Easy</h4>
+            <ul>
+              <li>Basics of OOP</li>
+              <li>Input/Output in C++</li>
+              <li>Simple Functions</li>
+            </ul>
+            <button class="btn btn-outline-success mt-3" onclick="startQuiz('easy')">Start Easy Quiz</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Moderate -->
+      <div class="col-md-4">
+        <div class="card border-warning h-100 shadow-sm">
+          <div class="card-body">
+            <h4 class="card-title text-warning">🟡 Moderate</h4>
+            <ul>
+              <li>Inheritance</li>
+              <li>Polymorphism</li>
+              <li>STL</li>
+            </ul>
+            <button class="btn btn-outline-warning mt-3" onclick="startQuiz('moderate')">Start Moderate Quiz</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Difficult -->
+      <div class="col-md-4">
+        <div class="card border-danger h-100 shadow-sm">
+          <div class="card-body">
+            <h4 class="card-title text-danger">🔴 Difficult</h4>
+            <ul>
+              <li>Operator Overloading</li>
+              <li>File Handling</li>
+              <li>Advanced STL</li>
+            </ul>
+            <button class="btn btn-outline-danger mt-3" onclick="startQuiz('difficult')">Start Difficult Quiz</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz Section -->
+    <div class="quiz-container mt-5" id="quiz-box">
+      <h3 id="quiz-heading" class="text-center mb-4"></h3>
+      <div id="questions"></div>
+
+      <div class="btn-nav text-center mt-4" id="nav-buttons">
+        <button class="btn btn-secondary me-2" onclick="prevQuestion()">Previous</button>
+        <button class="btn btn-secondary me-2" onclick="nextQuestion()">Next</button>
+        <button class="btn btn-primary" onclick="submitQuiz()">Submit</button>
+      </div>
+
+      <div class="result-box text-center mt-4" id="result-box">
+        <h4 id="score"></h4>
+        <p id="message" class="fw-bold"></p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const quizzes = {
+      easy: {
+        heading: "🟢 Easy Level - C++ Quiz",
+        questions: [
+          { q: "What is the extension of a C++ file?", options: ["*.cp", "*.cxx", "*.cpp", "*.c"], answer: "c" },
+          { q: "Which keyword is used to declare a class?", options: ["function", "object", "class", "struct"], answer: "c" },
+          { q: "Which symbol is used for single line comments in C++?", options: ["//", "#", "/*", "--"], answer: "a" },
+          { q: "What does OOP stand for?", options: ["Object-Oriented Programming", "Object Order Program", "Operation On Programming", "None"], answer: "a" },
+          { q: "Which is used to read input from user?", options: ["cin", "cout", "input", "scanf"], answer: "a" },
+          { q: "Which of the following is a correct identifier?", options: ["2var", "var_1", "var-1", "#var"], answer: "b" },
+          { q: "Which operator is used to access members of a class?", options: [".", ":", "::", "->"], answer: "a" }
+        ]
+      },
+      moderate: {
+        heading: "🟡 Moderate Level - C++ Quiz",
+        questions: [
+          { q: "Which class is derived from base class?", options: ["Parent", "Child", "Both", "None"], answer: "b" },
+          { q: "Polymorphism allows what?", options: ["Multiple forms", "Single form", "Overriding only", "None"], answer: "a" },
+          { q: "Which keyword is used to inherit a class?", options: ["extends", "inherits", "public", "using"], answer: "c" },
+          { q: "STL stands for?", options: ["Standard Type Library", "System Template List", "Standard Template Library", "None"], answer: "c" },
+          { q: "Which container stores unique elements?", options: ["vector", "list", "map", "set"], answer: "d" },
+          { q: "Which iterator moves only forward?", options: ["Random", "Bidirectional", "Forward", "None"], answer: "c" },
+          { q: "Which is used to define templates?", options: ["function", "template", "macro", "object"], answer: "b" }
+        ]
+      },
+      difficult: {
+        heading: "🔴 Difficult Level - C++ Quiz",
+        questions: [
+          { q: "Which operator can be overloaded?", options: ["?:", ".", "==", "::"], answer: "c" },
+          { q: "What is the correct syntax to open a file for writing?", options: ["ofstream file('data.txt')", "open file = 'data.txt'", "file >> 'data.txt'", "None"], answer: "a" },
+          { q: "Which is used to handle file operations?", options: ["fstream", "file", "scanner", "iostream"], answer: "a" },
+          { q: "Which header is needed for file handling?", options: ["<file.h>", "<fstream>", "<stream>", "<handle>"], answer: "b" },
+          { q: "Which STL component provides associative containers?", options: ["vector", "list", "set", "deque"], answer: "c" },
+          { q: "Which function is used to write to a file?", options: ["read()", "cin", "write()", "<<"], answer: "d" },
+          { q: "Can constructors be overloaded?", options: ["Yes", "No", "Only in Java", "Only in C"], answer: "a" }
+        ]
+      }
+    };
+
+    let currentQuiz = [];
+    let currentAnswers = [];
+    let currentQuestionIndex = 0;
+
+    function startQuiz(level) {
+      const data = quizzes[level];
+      currentQuiz = data.questions;
+      currentAnswers = new Array(currentQuiz.length).fill(null);
+      currentQuestionIndex = 0;
+
+      document.getElementById("quiz-heading").innerText = data.heading;
+      document.getElementById("quiz-box").style.display = "block";
+      document.getElementById("nav-buttons").style.display = "block";
+      document.getElementById("result-box").style.display = "none";
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      const qDiv = document.getElementById("questions");
+      qDiv.innerHTML = "";
+
+      currentQuiz.forEach((q, idx) => {
+        const isActive = idx === currentQuestionIndex ? "active" : "";
+        const options = q.options.map((opt, i) => {
+          const checked = currentAnswers[idx] === String.fromCharCode(97 + i) ? "checked" : "";
+          return `
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q${idx}" value="${String.fromCharCode(97 + i)}" ${checked}
+                onchange="currentAnswers[${idx}] = this.value">
+              <label class="form-check-label">${opt}</label>
+            </div>
+          `;
+        }).join("");
+
+        qDiv.innerHTML += `
+          <div class="question-box ${isActive}">
+            <h5>Q${idx + 1}. ${q.q}</h5>
+            ${options}
+          </div>
+        `;
+      });
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < currentQuiz.length - 1) {
+        currentQuestionIndex++;
+        renderQuestions();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        renderQuestions();
+      }
+    }
+
+    function submitQuiz() {
+      let score = 0;
+      currentQuiz.forEach((q, idx) => {
+        if (currentAnswers[idx] === q.answer) score++;
+      });
+
+      document.getElementById("score").innerText = `✅ Your Score: ${score} / ${currentQuiz.length}`;
+      document.getElementById("message").innerText = score >= 5 
+        ? "🌟 Excellent! Keep up the good work!" 
+        : "🔁 Keep practicing. You’ll improve!";
+      document.getElementById("result-box").style.display = "block";
+    }
+  </script>
+</body>
+</html>

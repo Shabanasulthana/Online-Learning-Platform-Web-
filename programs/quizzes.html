@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Categories</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #e0f7fa, #f1f8e9);
+        }
+        .left-box {
+            width: 50%;
+        }
+        .right-box {
+            width: 45%;
+            background-color: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .tip {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .tip-icon {
+            font-size: 1.8rem;
+            color: #0d6efd;
+            margin-right: 10px;
+        }
+    </style>
+    <script>
+        function navigateCourse(select) {
+            const selected = select.value;
+            if (selected) {
+                window.open(selected, "_blank");
+            }
+        }
+    </script>
+</head>
+<body>
+    <section class="section d-flex justify-content-between align-items-center p-5">
+        
+        <div class="container d-flex flex-wrap justify-content-between align-items-start p-4" style="background: #f9fbfd; border-radius: 20px;">
+    
+            <!-- Left Side -->
+            <div class="left-panel" style="flex: 1; padding: 20px;">
+                <h2 style="color: rgb(123, 123, 222);">Choose Your Challenge 🚀</h2>
+              <h2 style="color: #2c3e50;">"Sharpen your skills with the right challenge!"</h2>
+            <p class="lead">Select your course and test your skills through engaging quizzes.</p>
+              <img src="quiz.jpg" alt="Quiz Start Image" class="img-fluid mt-4 rounded shadow" style="max-height: 250px;">
+            </div>
+        
+
+        <!-- Right Side -->
+        <div class="right-box">
+            <h4 class="mb-4">💡 Quick Tips Before You Start</h4>
+            <div class="tip"><span class="tip-icon">✅</span> Start from Easy level to build confidence.</div>
+            <div class="tip"><span class="tip-icon">🧠</span> Don't memorize — understand concepts.</div>
+            <div class="tip"><span class="tip-icon">🔥</span> Take short breaks between quizzes.</div>
+            <div class="tip"><span class="tip-icon">🎯</span> Focus on accuracy and speed.</div>
+            <div class="tip mt-4">
+                <select class="form-select form-select-lg" onchange="navigateCourse(this)">
+                    <option selected disabled>🔽 Select a Course</option>
+                    <option value="quiz-c.html">C</option>
+                    <option value="quiz-cpp.html">C++</option>
+                    <option value="quiz-python.html">Python</option>
+                    <option value="quiz-java.html">Java</option>
+                    <option value="quiz-htmlcss.html">HTML & CSS</option>
+                    <option value="quiz-js.html">JavaScript</option>
+                    <option value="quiz-ds.html">Data Structures</option>
+                    <option value="quiz-dbms.html">DBMS</option>
+                </select>
+            </div>
+        </div>
+    </section>
+    <script>
+        document.getElementById("courseSelect").addEventListener("change", function () {
+          var selected = this.value;
+          if (selected) {
+            window.open(selected, "_blank");
+          }
+        });
+      </script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>JavaScript Quiz</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+  <style>
+    body {
+      background: linear-gradient(to right, #fff3e0, #ffffff);
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .card {
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: scale(1.03);
+    }
+    .quiz-container {
+      display: none;
+      margin-top: 20px;
+    }
+    .question {
+      display: none;
+    }
+    .question.active {
+      display: block;
+    }
+    .score-box {
+      margin-top: 20px;
+      padding: 20px;
+      background-color: #f1f8e9;
+      border-left: 5px solid #33691e;
+    }
+  </style>
+</head>
+<body>
+  <section class="container py-5">
+    <h1 class="text-center mb-5">JavaScript Quiz Challenges</h1>
+    <div class="row g-4">
+      <!-- Easy -->
+      <div class="col-md-4">
+        <div class="card border-success h-100 shadow-sm">
+          <div class="card-body">
+            <h4 class="card-title text-success">🟢 Easy</h4>
+            <ul>
+              <li>Variables & Data Types</li>
+              <li>Operators</li>
+              <li>Functions Basics</li>
+            </ul>
+            <button class="btn btn-outline-success mt-3" onclick="startQuiz('easy')">Start Easy Quiz</button>
+          </div>
+        </div>
+      </div>
+      <!-- Moderate -->
+      <div class="col-md-4">
+        <div class="card border-warning h-100 shadow-sm">
+          <div class="card-body">
+            <h4 class="card-title text-warning">🟡 Moderate</h4>
+            <ul>
+              <li>Arrays & Loops</li>
+              <li>DOM Manipulation</li>
+              <li>Scope & Hoisting</li>
+            </ul>
+            <button class="btn btn-outline-warning mt-3" onclick="startQuiz('moderate')">Start Moderate Quiz</button>
+          </div>
+        </div>
+      </div>
+      <!-- Difficult -->
+      <div class="col-md-4">
+        <div class="card border-danger h-100 shadow-sm">
+          <div class="card-body">
+            <h4 class="card-title text-danger">🔴 Difficult</h4>
+            <ul>
+              <li>Async/Await & Promises</li>
+              <li>Closures</li>
+              <li>Event Loop</li>
+            </ul>
+            <button class="btn btn-outline-danger mt-3" onclick="startQuiz('difficult')">Start Difficult Quiz</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz Section -->
+    <div id="quiz" class="quiz-container">
+      <h3 id="quiz-heading" class="text-center mt-5"></h3>
+      <div id="questions"></div>
+      <div class="text-center mt-3" id="nav-buttons" style="display:none;">
+        <button class="btn btn-secondary me-2" onclick="prevQuestion()">Previous</button>
+        <button class="btn btn-primary me-2" onclick="nextQuestion()">Next</button>
+        <button class="btn btn-success" onclick="submitQuiz()" >Submit</button>
+      </div>
+      <div id="scoreBox" class="score-box mt-4" style="display: none;"></div>
+    </div>
+  </section>
+
+  <script>
+    const quizzes = {
+      easy: {
+        heading: "🟢 Easy - JavaScript Basics",
+        questions: [
+          { q: "Which keyword is used to declare a variable in JavaScript?", options: ["var", "int", "string", "define"], answer: 0 },
+          { q: "What will 'typeof null' return?", options: ["null", "object", "undefined", "number"], answer: 1 },
+          { q: "JavaScript is a _______ language.", options: ["Compiled", "Markup", "Scripting", "Style"], answer: 2 },
+          { q: "Which symbol is used for comments in JS?", options: ["//", "/*", "<!--", "#"], answer: 0 },
+          { q: "The === operator checks for?", options: ["Value only", "Type only", "Value and Type", "None"], answer: 2 },
+          { q: "Is JavaScript case-sensitive?", options: ["Yes", "No"], answer: 0 },
+          { q: "Write the syntax to display 'Hello' in an alert box.", options: [], answer: -1 }
+        ]
+      },
+      moderate: {
+        heading: "🟡 Moderate - DOM, Arrays, Scope",
+        questions: [
+          { q: "How do you access the first element of an array?", options: ["arr[0]", "arr(0)", "arr{0}", "arr->0"], answer: 0 },
+          { q: "What method adds an element to the end of an array?", options: ["push()", "pop()", "shift()", "unshift()"], answer: 0 },
+          { q: "What does the 'this' keyword refer to in a regular function?", options: ["Window", "Function", "Object", "Null"], answer: 0 },
+          { q: "What is the output of: '5' + 2?", options: ["7", "52", "NaN", "Error"], answer: 1 },
+          { q: "Which method is used to change HTML content dynamically?", options: ["getElementById", "innerHTML", "querySelector", "setHTML"], answer: 1 },
+          { q: "What is hoisting in JavaScript?", options: [], answer: -1 },
+          { q: "How do you create an arrow function to square a number?", options: [], answer: -1 }
+        ]
+      },
+      difficult: {
+        heading: "🔴 Difficult - Closures, Async, Event Loop",
+        questions: [
+          { q: "What is a closure?", options: ["A function within a function", "A variable scope", "An error", "None"], answer: 0 },
+          { q: "What does async/await simplify?", options: ["Callbacks", "Promises", "Errors", "Both A & B"], answer: 3 },
+          { q: "Which function is used to delay execution?", options: ["setTimeout()", "setDelay()", "pause()", "wait()"], answer: 0 },
+          { q: "What is the event loop used for?", options: ["Handle async code", "Compile code", "Load scripts", "None"], answer: 0 },
+          { q: "What will be the output of: typeof NaN?", options: ["number", "NaN", "undefined", "object"], answer: 0 },
+          { q: "Write an example using a Promise to resolve after 2 seconds.", options: [], answer: -1 },
+          { q: "Explain how closure remembers outer variables even after function ends.", options: [], answer: -1 }
+        ]
+      }
+    };
+
+    let currentQuiz = [], currentIndex = 0, userAnswers = [];
+
+    function startQuiz(level) {
+      const quiz = quizzes[level];
+      currentQuiz = quiz.questions;
+      currentIndex = 0;
+      userAnswers = new Array(currentQuiz.length).fill(null);
+      document.getElementById("quiz-heading").innerText = quiz.heading;
+      document.getElementById("quiz").style.display = 'block';
+      renderQuestions();
+      document.getElementById("nav-buttons").style.display = 'block';
+      document.getElementById("scoreBox").style.display = 'none';
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questions");
+      container.innerHTML = "";
+      currentQuiz.forEach((q, i) => {
+        const div = document.createElement("div");
+        div.className = "question" + (i === currentIndex ? " active" : "");
+        div.innerHTML = `
+          <h5>Q${i + 1}. ${q.q}</h5>
+          ${q.options.length > 0 ? q.options.map((opt, idx) => `
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q${i}" value="${idx}" 
+              ${userAnswers[i] == idx ? 'checked' : ''} 
+              onchange="userAnswers[${i}] = ${idx}">
+              <label class="form-check-label">${opt}</label>
+            </div>`).join("") :
+            `<input type="text" class="form-control" onchange="userAnswers[${i}] = this.value" value="${userAnswers[i] || ''}" />`
+          }
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function nextQuestion() {
+      if (currentIndex < currentQuiz.length - 1) currentIndex++;
+      renderQuestions();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) currentIndex--;
+      renderQuestions();
+    }
+
+    function submitQuiz() {
+  let score = 0;
+  currentQuiz.forEach((q, i) => {
+    if (q.answer !== -1 && userAnswers[i] == q.answer) score++;
+  });
+
+  const total = currentQuiz.filter(q => q.answer !== -1).length;
+  const level = document.getElementById("quiz-heading").innerText.split(" ")[1].toLowerCase(); // Gets level (easy, moderate, difficult)
+
+  const username = "guest_user"; // Replace this with dynamic username if available
+
+  // AJAX request to save progress
+  fetch('save_progress.php', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded',
+    },
+    body: `username=${encodeURIComponent(username)}&level=${level}&score=${score}&total=${total}`
+  })
+  .then(response => response.text())
+  .then(data => console.log(data))  // Optional: alert(data) if you want user to see confirmation
+  .catch(error => console.error('Error:', error));
+
+  const scoreBox = document.getElementById("scoreBox");
+  scoreBox.style.display = "block";
+  scoreBox.innerHTML = `
+    <h4>Your Score: ${score} / ${total}</h4>
+    <p>${score >= 5 ? "🔥 Awesome job mastering JavaScript!" : "📘 Keep learning, you're doing great!"}</p>
+  `;
+}
+
+      
+
+  </script>
+</body>
+</html>

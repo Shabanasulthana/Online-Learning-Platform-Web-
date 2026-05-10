@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Data Structures Quiz</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+  <style>
+    body {
+      background: linear-gradient(to right, #e3f2fd, #ffffff);
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .card {
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: scale(1.03);
+    }
+    .quiz-container {
+      display: none;
+      margin-top: 20px;
+    }
+    .question {
+      display: none;
+    }
+    .question.active {
+      display: block;
+    }
+    .score-box {
+      margin-top: 20px;
+      padding: 20px;
+      background-color: #f1f8e9;
+      border-left: 5px solid #2e7d32;
+    }
+  </style>
+</head>
+<body>
+  <section class="container py-5">
+    <h1 class="text-center mb-5">Data Structures Quiz Challenges</h1>
+    <div class="row g-4">
+      <!-- Easy -->
+      <div class="col-md-4">
+        <div class="card border-success h-100 shadow-sm">
+          <div class="card-body">
+            <h4 class="card-title text-success">🟢 Easy</h4>
+            <ul>
+              <li>Arrays</li>
+              <li>Linked Lists</li>
+              <li>Stacks</li>
+            </ul>
+            <button class="btn btn-outline-success mt-3" onclick="startQuiz('easy')">Start Easy Quiz</button>
+          </div>
+        </div>
+      </div>
+      <!-- Moderate -->
+      <div class="col-md-4">
+        <div class="card border-warning h-100 shadow-sm">
+          <div class="card-body">
+            <h4 class="card-title text-warning">🟡 Moderate</h4>
+            <ul>
+              <li>Queues</li>
+              <li>Trees</li>
+              <li>Recursion</li>
+            </ul>
+            <button class="btn btn-outline-warning mt-3" onclick="startQuiz('moderate')">Start Moderate Quiz</button>
+          </div>
+        </div>
+      </div>
+      <!-- Difficult -->
+      <div class="col-md-4">
+        <div class="card border-danger h-100 shadow-sm">
+          <div class="card-body">
+            <h4 class="card-title text-danger">🔴 Difficult</h4>
+            <ul>
+              <li>Graphs</li>
+              <li>Heaps</li>
+              <li>Time Complexity</li>
+            </ul>
+            <button class="btn btn-outline-danger mt-3" onclick="startQuiz('difficult')">Start Difficult Quiz</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz Section -->
+    <div id="quiz" class="quiz-container">
+      <h3 id="quiz-heading" class="text-center mt-5"></h3>
+      <div id="questions"></div>
+      <div class="text-center mt-3" id="nav-buttons" style="display:none;">
+        <button class="btn btn-secondary me-2" onclick="prevQuestion()">Previous</button>
+        <button class="btn btn-primary me-2" onclick="nextQuestion()">Next</button>
+        <button class="btn btn-success" onclick="submitQuiz()">Submit</button>
+      </div>
+      <div id="scoreBox" class="score-box mt-4" style="display: none;"></div>
+    </div>
+  </section>
+
+  <script>
+    const quizzes = {
+      easy: {
+        heading: "🟢 Easy - Arrays, Linked Lists, Stacks",
+        questions: [
+          { q: "Which data structure uses LIFO?", options: ["Queue", "Stack", "Linked List", "Tree"], answer: 1 },
+          { q: "Indexing in arrays starts from?", options: ["1", "0", "-1", "Depends"], answer: 1 },
+          { q: "In a singly linked list, each node contains?", options: ["Data only", "Data and pointer", "Only pointer", "Two pointers"], answer: 1 },
+          { q: "Which operation adds element to stack?", options: ["Add", "Push", "Insert", "Enqueue"], answer: 1 },
+          { q: "What is the time complexity of accessing an element in an array?", options: ["O(1)", "O(n)", "O(log n)", "O(n^2)"], answer: 0 },
+          { q: "Is array a linear or non-linear data structure?", options: ["Linear", "Non-linear"], answer: 0 },
+          { q: "Write the syntax to push element '5' to stack 's' (in C-style code):", options: [], answer: -1 }
+        ]
+      },
+      moderate: {
+        heading: "🟡 Moderate - Queues, Trees, Recursion",
+        questions: [
+          { q: "Which data structure uses FIFO?", options: ["Stack", "Queue", "Tree", "Graph"], answer: 1 },
+          { q: "In a binary tree, a node can have max?", options: ["1 child", "2 children", "3 children", "Unlimited"], answer: 1 },
+          { q: "Pre-order traversal follows the order:", options: ["Left-Right-Root", "Root-Left-Right", "Right-Root-Left", "Left-Root-Right"], answer: 1 },
+          { q: "Recursion is used in which algorithm?", options: ["Bubble sort", "Insertion", "DFS", "Linear search"], answer: 2 },
+          { q: "A queue implemented using array is called?", options: ["Simple queue", "Circular queue", "Linear queue", "Double queue"], answer: 2 },
+          { q: "Write a base case example in recursion for factorial:", options: [], answer: -1 },
+          { q: "How many null links are in a binary tree with n nodes?", options: [], answer: -1 }
+        ]
+      },
+      difficult: {
+        heading: "🔴 Difficult - Graphs, Heaps, Time Complexity",
+        questions: [
+          { q: "Which traversal is used in BFS?", options: ["Depth first", "Level order", "Inorder", "Postorder"], answer: 1 },
+          { q: "Heap is based on which tree?", options: ["Binary Search Tree", "AVL Tree", "Binary Tree", "None"], answer: 2 },
+          { q: "Time complexity of binary search is?", options: ["O(1)", "O(log n)", "O(n)", "O(n log n)"], answer: 1 },
+          { q: "Dijkstra's algorithm is used for?", options: ["Spanning tree", "Shortest path", "Traversal", "Sorting"], answer: 1 },
+          { q: "Which data structure is used in DFS?", options: ["Queue", "Stack", "Heap", "Graph"], answer: 1 },
+          { q: "Write a min heap property in one line:", options: [], answer: -1 },
+          { q: "What is the worst case time complexity of quick sort?", options: [], answer: -1 }
+        ]
+      }
+    };
+
+    let currentQuiz = [], currentIndex = 0, userAnswers = [];
+
+    function startQuiz(level) {
+      const quiz = quizzes[level];
+      currentQuiz = quiz.questions;
+      currentIndex = 0;
+      userAnswers = new Array(currentQuiz.length).fill(null);
+      document.getElementById("quiz-heading").innerText = quiz.heading;
+      document.getElementById("quiz").style.display = 'block';
+      renderQuestions();
+      document.getElementById("nav-buttons").style.display = 'block';
+      document.getElementById("scoreBox").style.display = 'none';
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questions");
+      container.innerHTML = "";
+      currentQuiz.forEach((q, i) => {
+        const div = document.createElement("div");
+        div.className = "question" + (i === currentIndex ? " active" : "");
+        div.innerHTML = `
+          <h5>Q${i + 1}. ${q.q}</h5>
+          ${q.options.length > 0 ? q.options.map((opt, idx) => `
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q${i}" value="${idx}" 
+              ${userAnswers[i] == idx ? 'checked' : ''} 
+              onchange="userAnswers[${i}] = ${idx}">
+              <label class="form-check-label">${opt}</label>
+            </div>`).join("") :
+            `<input type="text" class="form-control" onchange="userAnswers[${i}] = this.value" value="${userAnswers[i] || ''}" />`
+          }
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function nextQuestion() {
+      if (currentIndex < currentQuiz.length - 1) currentIndex++;
+      renderQuestions();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) currentIndex--;
+      renderQuestions();
+    }
+
+    function submitQuiz() {
+      let score = 0;
+      currentQuiz.forEach((q, i) => {
+        if (q.answer !== -1 && userAnswers[i] == q.answer) score++;
+      });
+      const scoreBox = document.getElementById("scoreBox");
+      scoreBox.style.display = "block";
+      scoreBox.innerHTML = `
+        <h4>Your Score: ${score} / ${currentQuiz.filter(q => q.answer !== -1).length}</h4>
+        <p>${score >= 5 ? "📘 You're mastering Data Structures!" : "💡 Keep practicing, you'll get there!"}</p>
+      `;
+    }
+  </script>
+</body>
+</html>

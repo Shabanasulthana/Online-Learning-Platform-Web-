@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Java Quiz</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <style>
+    body {
+      background: #fdfdfd;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .section-title {
+      text-align: center;
+      margin: 40px 0;
+      font-size: 2.5rem;
+      color: #333;
+    }
+    .card {
+      transition: 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    .quiz-section {
+      display: none;
+      margin-top: 30px;
+    }
+    .question {
+      display: none;
+    }
+    .question.active {
+      display: block;
+    }
+    .btn-group {
+      margin-top: 20px;
+    }
+    .result-box {
+      background: #e9ffe9;
+      border-left: 5px solid green;
+      padding: 15px;
+      margin-top: 20px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container py-5">
+  <h1 class="section-title">Java Quiz Challenges</h1>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card border-success h-100 shadow-sm">
+        <div class="card-body">
+          <h4 class="card-title text-success">🟢 Easy</h4>
+          <ul>
+            <li>Java Basics</li>
+            <li>Control Structures</li>
+            <li>Data Types</li>
+          </ul>
+          <button class="btn btn-outline-success mt-3" onclick="startQuiz('easy')">Start Easy Quiz</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card border-warning h-100 shadow-sm">
+        <div class="card-body">
+          <h4 class="card-title text-warning">🟡 Moderate</h4>
+          <ul>
+            <li>OOP in Java</li>
+            <li>Exception Handling</li>
+            <li>Collections Framework</li>
+          </ul>
+          <button class="btn btn-outline-warning mt-3" onclick="startQuiz('moderate')">Start Moderate Quiz</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card border-danger h-100 shadow-sm">
+        <div class="card-body">
+          <h4 class="card-title text-danger">🔴 Difficult</h4>
+          <ul>
+            <li>Multithreading</li>
+            <li>Streams and Lambdas</li>
+            <li>File Handling</li>
+          </ul>
+          <button class="btn btn-outline-danger mt-3" onclick="startQuiz('difficult')">Start Difficult Quiz</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="quiz-container" class="quiz-section">
+    <h3 id="quiz-title" class="mt-5"></h3>
+    <div id="questions-area" class="mt-4"></div>
+    <div class="btn-group">
+      <button id="prevBtn" class="btn btn-secondary" onclick="prevQuestion()">Previous</button>
+      <button id="nextBtn" class="btn btn-primary" onclick="nextQuestion()">Next</button>
+      <button id="submitBtn" class="btn btn-success" onclick="submitQuiz()">Submit</button>
+    </div>
+    <div class="result-box mt-4" id="resultBox"></div>
+  </div>
+</div>
+
+<script>
+const questions = {
+  easy: [
+    { q: "What is the correct file extension for Java files?", a: ".java" },
+    { q: "Java is ____ typed language.", a: "statically" },
+    { q: "Which keyword is used to define a class?", a: "class" },
+    { q: "What is JVM?", a: "Java Virtual Machine" },
+    { q: "Which method is the entry point in Java?", a: "main" },
+    { q: "Which of these is not a primitive data type?", a: "String" },
+    { q: "Java was developed by ____?", a: "James Gosling" }
+  ],
+  moderate: [
+    { q: "What is method overloading?", a: "Multiple methods with same name but different parameters" },
+    { q: "Which keyword is used for inheritance?", a: "extends" },
+    { q: "What is an interface in Java?", a: "An abstract type used to specify behavior" },
+    { q: "Which class is parent of all classes?", a: "Object" },
+    { q: "Which exception is unchecked?", a: "NullPointerException" },
+    { q: "What is the use of try-catch block?", a: "Handle exceptions" },
+    { q: "Which collection stores unique elements?", a: "Set" }
+  ],
+  difficult: [
+    { q: "What is thread in Java?", a: "A lightweight sub-process" },
+    { q: "Which package contains Thread class?", a: "java.lang" },
+    { q: "What is the lambda expression syntax?", a: "(args) -> expression" },
+    { q: "Which method starts a thread?", a: "start()" },
+    { q: "What is stream in Java?", a: "A sequence of data" },
+    { q: "How to write data to a file?", a: "FileWriter or BufferedWriter" },
+    { q: "What is deadlock?", a: "Two threads waiting on each other indefinitely" }
+  ]
+};
+
+let currentQuiz = [];
+let currentIndex = 0;
+let currentLevel = "";
+
+function startQuiz(level) {
+  currentQuiz = questions[level];
+  currentIndex = 0;
+  currentLevel = level;
+  document.getElementById("quiz-title").innerText = level.charAt(0).toUpperCase() + level.slice(1) + " Level Quiz";
+  document.getElementById("quiz-container").style.display = "block";
+  document.getElementById("resultBox").style.display = "none";
+  loadQuestions();
+}
+
+function loadQuestions() {
+  const container = document.getElementById("questions-area");
+  container.innerHTML = "";
+  currentQuiz.forEach((q, i) => {
+    const div = document.createElement("div");
+    div.className = "question" + (i === 0 ? " active" : "");
+    div.innerHTML = `
+      <h5>Q${i + 1}. ${q.q}</h5>
+      <input type="text" class="form-control" id="answer-${i}" placeholder="Enter your answer">
+    `;
+    container.appendChild(div);
+  });
+  document.getElementById("prevBtn").style.display = "inline-block";
+  document.getElementById("nextBtn").style.display = "inline-block";
+  document.getElementById("submitBtn").style.display = "inline-block";
+}
+
+function showQuestion(index) {
+  const all = document.querySelectorAll(".question");
+  all.forEach(q => q.classList.remove("active"));
+  all[index].classList.add("active");
+}
+
+function nextQuestion() {
+  if (currentIndex < currentQuiz.length - 1) {
+    currentIndex++;
+    showQuestion(currentIndex);
+  }
+}
+
+function prevQuestion() {
+  if (currentIndex > 0) {
+    currentIndex--;
+    showQuestion(currentIndex);
+  }
+}
+
+function submitQuiz() {
+  let score = 0;
+  currentQuiz.forEach((q, i) => {
+    const userAnswer = document.getElementById(`answer-${i}`).value.trim().toLowerCase();
+    if (userAnswer === q.a.trim().toLowerCase()) {
+      score++;
+    }
+  });
+  const resultBox = document.getElementById("resultBox");
+  resultBox.innerHTML = `<h5>Your Score: ${score}/7</h5><p>${
+    score >= 5 ? "Great job! Keep up the good work!" : "Don't worry, keep practicing!"
+  }</p>`;
+  resultBox.style.display = "block";
+}
+</script>
+
+</body>
+</html>

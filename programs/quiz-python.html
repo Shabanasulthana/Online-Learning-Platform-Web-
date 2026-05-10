@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Python Quizzes</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            background: linear-gradient(to right, #f7f8f8, #d7dee2);
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .quiz-box {
+            display: none;
+            margin-top: 20px;
+            background-color: #fff;
+            padding: 20px;
+            border-left: 5px solid #007bff;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        .question {
+            display: none;
+        }
+        .question.active {
+            display: block;
+        }
+        .btn-nav {
+            margin-top: 15px;
+        }
+        .score-box {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 18px;
+            color: #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <h1 class="text-center mb-5">🐍 Python Quiz Challenges</h1>
+        <div class="row g-4">
+            <!-- Easy Box -->
+            <div class="col-md-4">
+                <div class="card border-success shadow-sm">
+                    <div class="card-body">
+                        <h4 class="card-title text-success">🟢 Easy</h4>
+                        <ul>
+                            <li>Variables & Data Types</li>
+                            <li>Conditionals</li>
+                            <li>Loops</li>
+                        </ul>
+                        <button class="btn btn-outline-success mt-3" onclick="startQuiz('easy')">Start Easy Quiz</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Moderate Box -->
+            <div class="col-md-4">
+                <div class="card border-warning shadow-sm">
+                    <div class="card-body">
+                        <h4 class="card-title text-warning">🟡 Moderate</h4>
+                        <ul>
+                            <li>Functions</li>
+                            <li>Lists & Tuples</li>
+                            <li>Dictionaries</li>
+                        </ul>
+                        <button class="btn btn-outline-warning mt-3" onclick="startQuiz('moderate')">Start Moderate Quiz</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Difficult Box -->
+            <div class="col-md-4">
+                <div class="card border-danger shadow-sm">
+                    <div class="card-body">
+                        <h4 class="card-title text-danger">🔴 Difficult</h4>
+                        <ul>
+                            <li>Decorators</li>
+                            <li>File Handling</li>
+                            <li>Object-Oriented Programming</li>
+                        </ul>
+                        <button class="btn btn-outline-danger mt-3" onclick="startQuiz('difficult')">Start Difficult Quiz</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Area -->
+        <div id="quiz-area" class="quiz-box">
+            <h3 id="quiz-title" class="mb-4"></h3>
+            <div id="questions-container"></div>
+
+            <div class="btn-nav d-flex justify-content-between">
+                <button class="btn btn-secondary" onclick="prevQuestion()">Previous</button>
+                <button class="btn btn-secondary" onclick="nextQuestion()">Next</button>
+                <button class="btn btn-primary" onclick="submitQuiz()">Submit</button>
+            </div>
+
+            <div class="score-box mt-4" id="score-box"></div>
+        </div>
+    </div>
+
+    <script>
+        const quizzes = {
+            easy: {
+                title: "Easy Level - Python",
+                questions: [
+                    { q: "What is the correct file extension for Python files?", options: [".py", ".pt", ".pyt", ".p"], answer: 0 },
+                    { q: "Which keyword is used to define a function in Python?", options: ["function", "def", "fun", "define"], answer: 1 },
+                    { q: "Python is a ____ typed language.", options: ["strongly", "loosely", "dynamically", "statically"], answer: 2 },
+                    { q: "What does 'len()' function return?", options: ["Last element", "First element", "Number of items", "Nothing"], answer: 2 },
+                    { q: "What symbol is used to comment a single line in Python?", options: ["//", "#", "/*", "<!--"], answer: 1 },
+                    { q: "Which loop is used when the number of iterations is unknown?", options: ["for", "while", "do-while", "loop"], answer: 1 },
+                    { q: "What is the output of 3 * 'hi'?", options: ["hi3", "hi hi hi", "hihihi", "error"], answer: 2 },
+                ]
+            },
+            moderate: {
+                title: "Moderate Level - Python",
+                questions: [
+                    { q: "Which data structure allows duplicate values?", options: ["Set", "Dictionary", "Tuple", "All"], answer: 2 },
+                    { q: "Which keyword is used to return a value from a function?", options: ["send", "return", "output", "yield"], answer: 1 },
+                    { q: "What is the output of: print(type([1, 2, 3]))", options: ["<class 'list'>", "<type 'list'>", "list", "<list>"], answer: 0 },
+                    { q: "Which collection is ordered and changeable?", options: ["Set", "List", "Tuple", "None"], answer: 1 },
+                    { q: "What does 'break' do in Python?", options: ["Skip current iteration", "Exit loop", "Restart loop", "None"], answer: 1 },
+                    { q: "How do you define a dictionary?", options: ["[]", "()", "{}", "<>"], answer: 2 },
+                    { q: "What is the result of bool([])?", options: ["True", "False", "None", "Error"], answer: 1 },
+                ]
+            },
+            difficult: {
+                title: "Difficult Level - Python",
+                questions: [
+                    { q: "What does a decorator in Python do?", options: ["Modifies functions", "Creates variables", "Initializes classes", "None"], answer: 0 },
+                    { q: "Which keyword is used to handle exceptions?", options: ["try", "catch", "except", "finally"], answer: 2 },
+                    { q: "What does the 'with' statement help with?", options: ["Looping", "File handling", "Classes", "Exception"], answer: 1 },
+                    { q: "What is '__init__' in Python?", options: ["A constructor", "A function", "A module", "An operator"], answer: 0 },
+                    { q: "How do you open a file in append mode?", options: ["'a'", "'r'", "'w'", "'x'"], answer: 0 },
+                    { q: "What is output of: type(lambda x: x+1)?", options: ["function", "lambda", "method", "<class 'function'>"], answer: 3 },
+                    { q: "What is method overloading in Python?", options: ["Same function name, different params", "Two classes", "Only one function", "Not supported"], answer: 0 },
+                ]
+            }
+        };
+
+        let currentQuiz = null;
+        let currentIndex = 0;
+        let userAnswers = [];
+
+        function startQuiz(level) {
+            currentQuiz = quizzes[level];
+            currentIndex = 0;
+            userAnswers = new Array(currentQuiz.questions.length).fill(null);
+
+            document.getElementById('quiz-title').textContent = currentQuiz.title;
+            document.getElementById('quiz-area').style.display = 'block';
+            document.getElementById('score-box').textContent = '';
+
+            const questionsHTML = currentQuiz.questions.map((q, i) => `
+                <div class="question" id="q${i}">
+                    <h5>Q${i + 1}. ${q.q}</h5>
+                    ${q.options.map((opt, j) => `
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q${i}" id="q${i}o${j}" value="${j}" onchange="userAnswers[${i}] = ${j}">
+                            <label class="form-check-label" for="q${i}o${j}">${opt}</label>
+                        </div>`).join('')}
+                </div>`).join('');
+
+            document.getElementById('questions-container').innerHTML = questionsHTML;
+            showQuestion(currentIndex);
+        }
+
+        function showQuestion(index) {
+            document.querySelectorAll('.question').forEach((el, i) => {
+                el.classList.toggle('active', i === index);
+            });
+        }
+
+        function nextQuestion() {
+            if (currentIndex < currentQuiz.questions.length - 1) {
+                currentIndex++;
+                showQuestion(currentIndex);
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                showQuestion(currentIndex);
+            }
+        }
+
+        function submitQuiz() {
+            let score = 0;
+            currentQuiz.questions.forEach((q, i) => {
+                if (userAnswers[i] === q.answer) score++;
+            });
+
+            const total = currentQuiz.questions.length;
+            let message = score >= total * 0.7
+                ? "🎉 Great job! You're doing well!"
+                : "💡 Keep practicing and you'll improve!";
+
+            document.getElementById('score-box').textContent = `You scored ${score} out of ${total}. ${message}`;
+        }
+    </script>
+</body>
+</html>
